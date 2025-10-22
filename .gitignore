@@ -1,0 +1,11 @@
+*.pyc
+__pycache__/
+.env
+.venv/
+node_modules/
+frontend/node_modules
+backend/data/uploads
+backend/data/chroma
+backend/data/transcripts
+backend/data/summaries
+.DS_Store
