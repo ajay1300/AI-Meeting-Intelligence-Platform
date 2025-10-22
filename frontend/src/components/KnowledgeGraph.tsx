@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import ForceGraph2D from 'react-force-graph-2d';
 import { MeetingDetail } from '../services/api';
 
@@ -19,7 +19,7 @@ interface GraphLink {
 }
 
 const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ meeting }) => {
-  const graphRef = useRef<any>();
+  const graphRef = useRef<any>(null);
 
   const buildGraphData = (): { nodes: GraphNode[]; links: GraphLink[] } => {
     const nodes: GraphNode[] = [];
@@ -118,8 +118,6 @@ const KnowledgeGraph: React.FC<KnowledgeGraphProps> = ({ meeting }) => {
             const label = node.name;
             const fontSize = 12 / globalScale;
             ctx.font = `${fontSize}px Sans-Serif`;
-            const textWidth = ctx.measureText(label).width;
-            const bckgDimensions = [textWidth, fontSize].map((n) => n + fontSize * 0.4);
 
             ctx.fillStyle = getNodeColor(node);
             ctx.beginPath();
